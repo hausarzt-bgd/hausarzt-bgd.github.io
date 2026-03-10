@@ -1,0 +1,74 @@
+### Ruhetage 2026
+
+#- Template
+#  index :
+#  name :
+#  date :
+#  startdate :
+#  enddate :
+
+- 
+  id : "1225"
+  index : 0
+  name : "Weihnachten"
+  date : "25.–26.12."
+  startdate : "2025-12-25"
+  enddate : "2025-12-26"
+  note : "An Heiligabend (24.12., Mi.) sowie an Silvester (31.12., Mi.) sind wir ausschließlich von 9:00 bis 11:00 Uhr geöffnet."
+- 
+  id : "0101"
+  index : 1
+  name : "Neujahr"
+  date : "Do. 01.01.2026"
+  startdate : "2026-01-01"
+  enddate : "2026-01-01"
+  note : "An Silvester (31.12., Mi.) sind wir ausschließlich von 9:00 bis 11:00 Uhr geöffnet."
+- 
+  id : "0106"
+  index : 2
+  name : "Di. Heilige Drei Könige"
+  date : "06.01."
+  startdate : "2026-01-06"
+  enddate : "2026-01-06"
+- 
+  id : "0403"
+  index : 3
+  name : "Ostern"
+  date : "03.-06.04."
+  startdate : "2026-04-03"
+  enddate : "2026-04-06"
+- 
+  id : "0501"
+  index : 4
+  name : "Tag der Arbeit"
+  date : "Fr. 01.05."
+  startdate : "2026-05-01"
+  enddate : "2026-05-01"
+- 
+  id : "0514"
+  index : 5
+  name : "Christi Himmelfahrt"
+  date : "Do. 14.05."
+  startdate : "2026-05-14"
+  enddate : "2026-05-14"
+- 
+  id : "0525"
+  index : 6
+  name : "Pfingstmontag"
+  date : "Mo. 25.05."
+  startdate : "2026-05-25"
+  enddate : "2026-05-25"
+- 
+  id : "0604"
+  index : 7
+  name : "Fronleichnam"
+  date : "Do. 04.06."
+  startdate : "2026-06-04"
+  enddate : "2026-06-04"
+- 
+  id : ""
+  index : 8
+  name : "Weihnachten"
+  date : "25.-26.12."
+  startdate : "2026-12-25"
+  enddate : "2026-12-26"

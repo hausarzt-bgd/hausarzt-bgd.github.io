@@ -1,0 +1,27 @@
+<div id="modal_opening-hours" class="modal fade">
+    <div class="modal-background" data-dismiss="modal"></div>
+    <div class="modal-container">
+        <div class="modal-close icon-close icon-hover" data-dismiss="modal"><span></span><span></span></div>
+        <h3 style="font-weight: 600;">Akutsprechstunde</h3>
+        <h3 style="font-weight: 600;">zwischen dem 16.2.2026 und 20.2.2026</h3>
+        <hr style="border-top: 1px solid black;">
+        {% for open in site.data.special-opening-hours %}
+            <div class="Grid Grid--top">
+                <h3 class="date">{{ open.date }}</h3>
+                <h3 class="modal-weekday">{{ open.day }}</h3>
+                {% if open.note != null %}
+                    <h3 class="modal-note" style="color: var(--main-blue);">{{ open.note }}</h3>
+                {% endif %}
+                {% if open.morning != null %}
+                    <h3 class="modal-time">{{ open.morning }}</h3>
+                {% endif %}
+                {% if open.evening != null %}
+                    <h3 class="modal-time">{{ open.evening }}</h3>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <hr style="border-top: 1px solid black;">
+        <h3 class="modal-note">Ab <span style="border-bottom: 1px solid black;">23.2.2026</span> übliche Sprechstundenzeiten</h3>
+        <h3 class="note">In Notfällen außerhalb der Sprechzeiten wenden Sie sich bitte an den ärztlichen Bereitschaftdienst unter der Rufnummer 116 117.</h3>
+    </div>
+</div>

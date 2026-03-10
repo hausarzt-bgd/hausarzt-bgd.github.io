@@ -241,7 +241,7 @@ h1, h2, h3, h4, h5, h6, p {
   cursor: pointer;
   display: inline-block;
   &.in, &.out, &%in, &%out {
-    background-image: linear-gradient(180deg, transparent 65%, $main-color 0%);
+    background-image: linear-gradient(180deg, transparent 65%, $highlight-color 0%);
     background-repeat: no-repeat;
     background-size: 0% 100%;
     @include transition(background-size 0.3s ease);
@@ -275,17 +275,26 @@ h1, h2, h3, h4, h5, h6, p {
 }
 .icon-hover {
   cursor: pointer;
+  padding: 10px;
   border-radius: 999px;
-  background-color: transparent;
-  @include transition(background-color .3s ease);
+  background-color: $main-blue-50;
+  @include transition(all 0.4s ease-in-out);
   &:hover {
     background-color: $main-color;
   }
 }
+.btn {
+  margin: 20px 0;
+  h3 {
+      color: white;
+      font-weight: 500 !important;
+  }
+}
 .btn-hover, %btn-hover {
+  cursor: pointer;
   display: inline-block;
   position: relative;
-  padding: 10px 20px;
+  padding: 16px 24px;
   border-radius: 999px;
   &::before {
     z-index: -1;
@@ -296,8 +305,8 @@ h1, h2, h3, h4, h5, h6, p {
     left: 0;
     border-radius: 999px;
     background-color: $main-color;
-    width: 2.6em;
-    opacity: 0.5;
+    width: 100%;
+    opacity: 0.8;
     @include transition(all 0.4s ease-in-out);
   }
   &:hover::before {
@@ -323,127 +332,44 @@ h1, h2, h3, h4, h5, h6, p {
   overflow-y: scroll !important;
   .modal-background { // click background to end the modal mode
     position: fixed;
-    cursor: none; // cursor icon-close
-    z-index: -100;
     top: 0;
     right: 0;
     bottom: 0;
     left: 0;
     background-color: $black-80;
+    backdrop-filter: blur(2px);
   }
-  .modal-project-container { 
+  .modal-container { 
     position: relative;
-    margin: 5vh auto;
+    margin: 5vh auto 0 auto;
+    padding: 24px 16px;
+    width: 100%;
+    max-width: 600px;
+    min-height: calc(100% - 5vh);
     background-color: white;
-    border-radius: 10px;
+    border-radius: 10px 10px 0 0;
     @include animation(slide-in-bottom 0.4s);
   }
   .modal-close {
     position: absolute;
-    top: 20px;
-    right: 20px;
-  }
-  .modal-project-pic {
-    width: 100%;
-    min-height: 300px;
-    border-radius: 10px 10px 0 0;
-    @extend %img-cover;
-  }
-  .modal-project-content {
-    width: 100%;
-    padding: 40px 20px 20px 20px;
-    .title {
-      .tag {
-        margin: 0 20px 10px -10px;
-        color: $black-50;
-        background-color: white;
-      }
-      .hr {
-        width: 100%;
-        margin: 40px 0;
-      }
-    }
-    .info {
-      .info-title {
-        text-transform: capitalize;
-        color: $black-50;
-        width: 100%;
-      }
-    }
-  }
-  &#kuckuck {
-    .modal-project-pic {
-      background-position: 65% 35%;
-    }
-  }
-  &#luwood {
-    .modal-project-pic {
-      background-position-y: 75%;
-    }
-    .icon-close {
-      span {
-        background: white;
-      }
-    }
-  }
-  &#mirak {
-    .modal-project-pic {
-      background-size: contain;
-      background-position-y: 100%;
-    }
-  }
-  &#ohwhy {
-    .modal-project-pic {
-      background-size: contain;
-    }
+    top: 8px;
+    right: 8px;
   }
   @media (min-width: $screenS) {
-    .modal-project-pic {
-      min-height: 400px;
-    }
-  }
-  @media (min-width: $screenL) {
-    .modal-back {
-      display: none;
-    }
-    .modal-project-container {
-      height: 80%;
-      min-height: 600px;
-      margin-top: 10vh;
-    }
-    .modal-project-pic {
-      width: 50%;
-      height: 100%;
-      border-radius: 10px 0 0 10px;
-    }
-    .modal-project-content {
-      width: 50%;
-      height: 100%;
+    .modal-container {
       padding: 40px;
-      .title {
-        margin: 20px 0;
-        h2 {
-          margin-top: 2vh;
-        }
-        .hr {
-          display: none;
-        }
-      }
-      .info {
-        margin-bottom: 2vh;
-        .info-title {
-          width: 160px;
-        }
-      }
+      width: calc(100% - 40px);
     }
-    &#luwood {
-      .icon-close {
-        span {
-          background: black;
-        }
-      }
+    .modal-close {
+      top: 20px;
+      right: 20px;
     }
   }
+}
+.modal-backdrop {
+  z-index: -999;
+  background-color: transparent;
+  padding: 0 !important;
 }
 
 .noscroll { // prevent main-content scroll while menu is opened

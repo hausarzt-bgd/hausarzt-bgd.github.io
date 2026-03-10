@@ -1,0 +1,36 @@
+### Öffnungszeiten
+
+#- Template
+#  id : 
+#  photo : 
+#  name : 
+#  spec : 
+#  office-hours :
+
+-
+  id : "dr-eva"
+  photo : "img/photo/dr-eva.jpg"
+  name : "Eva Langelüddecke"
+  spec : ["Fachärztin Innere Medizin", "Hausärztliche Versorgung"]
+  office-hours : [["Mo", "9:00-12:00", "15:00-18:00"],
+                  ["Di", "9:00-12:00", ""],
+                  ["Mi", "9:00-12:00", "15:00-19:00"],
+                  ["Fr", "9:00-12:00", ""]]
+-
+  id : "dr-johannes"
+  photo : "img/photo/dr-johannes.jpg"
+  name : "Johannes Bondes"
+  spec : ["Facharzt Allgemeinmedizin"]
+  office-hours : [["Mo", "8:00-12:00", ""],
+                  ["Di", "8:00-12:00", ""],
+                  ["Mi", "8:00-12:00", "15:00-18:00"],
+                  ["Do", "8:00-12:00", ""],
+                  ["Fr", "8:00-12:00", "15:00-18:00"]]
+-
+  id : "dr-peter"
+  photo : "img/photo/dr-peter.jpg"
+  name : "Peter Bondes"
+  spec : ["Facharzt Allgemeinmedizin", "Homöopathie"]
+  office-hours : [["Mo", "8:00-12:00", "15:00-18:00"],
+                  ["Do", "8:00-12:00", ""],
+                  ["Fr", "8:00-12:00", ""]]

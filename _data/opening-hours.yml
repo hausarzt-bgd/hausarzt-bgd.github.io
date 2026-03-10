@@ -1,0 +1,27 @@
+### Öffnungszeiten
+
+#- Template
+#  day :
+#  morning :
+#  evening :
+
+- 
+  day : "Mo"
+  morning : "08:00 – 12:00"
+  evening : "15:00 – 18:00"
+- 
+  day : "Di"
+  morning : "08:00 – 12:00"
+  evening : " "
+- 
+  day : "Mi"
+  morning : "08:00 – 12:00"
+  evening : "15:00 – 19:00"
+- 
+  day : "Do"
+  morning : "08:00 – 12:00"
+  evening : " "
+- 
+  day : "Fr"
+  morning : "08:00 – 12:00"
+  evening : "15:00 – 18:00"

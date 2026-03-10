@@ -7,36 +7,52 @@ description : site.description
 ---
 
 <div id="home-landing-page" class="Grid">
-    <div class="flex60 main-photo"></div>
+    <div class="flex60 main-photo transbox">
+        <a href="https://www.termin-patmed.de/p/gemeinschaftspraxis-bondes-langelueddecke" target="_blank">
+            <div class="cta-icon Grid-column Grid-column--center">
+                <div class="icon-appointment icon-hover"></div>
+                <div class="label">Termin<br>buchen</div>
+            </div>
+        </a>
+    </div>
     <div class="flex40 main-info transbox">
         <div class="bg-img"></div>
         <div class="office-hours">
             <h2>Öffnungszeiten</h2>
-            <div class="Grid Grid--top">
-                <h3 class="weekday">Mo</h3>
-                <h3 class="time">08:00 – 12:30</h3>
-                <h3 class="time">15:00 – 18:00</h3>
+            {% for open in site.data.opening-hours %}
+                <div class="Grid Grid--top">
+                    <h3 class="weekday">{{ open.day }}</h3>
+                    <h3 class="time">{{ open.morning }}</h3>
+                    <h3 class="time">{{ open.evening }}</h3>
+                </div>
+            {% endfor %}
+            <!--Modal view for more details, e.g. holidays during Christmas-->
+            <div id="special-opening-hours" style="margin: 20px 0;">
+                <a data-toggle="modal" data-target="#modal_opening-hours">
+                    <h3 class="note text-hover out">Gesonderte Öffnungszeiten <br>zwischen dem 16.2.2026 und 20.2.2026</h3>
+                </a>
+                {% include modal_opening-hours.html %}
             </div>
-            <div class="Grid Grid--top">
-                <h3 class="weekday">Di</h3>
-                <h3 class="time">08:00 – 12:30</h3>
-            </div>
-            <div class="Grid Grid--top">
-                <h3 class="weekday">Mi</h3>
-                <h3 class="time">08:00 – 12:30</h3>
-                <h3 class="time">15:00 – 19:00</h3>
-            </div>
-            <div class="Grid Grid--top">
-                <h3 class="weekday">Do</h3>
-                <h3 class="time">08:00 – 12:30</h3>
-            </div>
-            <div class="Grid Grid--top">
-                <h3 class="weekday">Fr</h3>
-                <h3 class="time">08:00 – 17:00</h3>
-            </div>
-            <div style="margin: 20px 0;">
-                <h3 class="note">Nächste Schließungszeiten :<br>03.10. Tag der Deutschen Einheit</h3>
-            </div>
+            <!--div id="normal-opening-hours" style="margin: 20px 0;">
+                <h3 class="note">Nächste Schließungszeiten :</h3>
+                {% for dayoff in site.data.holidays %}
+                    {% if dayoff.note-before != null %}
+                        <h3 style="color: red;">{{ dayoff.note-before }}</h3>
+                    {% endif %}
+                    <div id="{{ dayoff.id }}" class="dayoff" style="display: none;">
+                        <div class="Grid Grid--middle">
+                            <h3 class="note" style="margin-right: 10px;">{{ dayoff.date }}</h3>
+                            <h3 class="note">{{ dayoff.name }}</h3>
+                        </div>
+                        {% if dayoff.note != null %}
+                            <h3 style="color: red; max-width: 600px;">{{ dayoff.note }}</h3>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div-->
+            <a href="https://www.termin-patmed.de/p/gemeinschaftspraxis-bondes-langelueddecke" target="_blank">
+                <div class="btn btn-hover"><h3>Termin vereinbaren</h3></div>
+            </a>
         </div>
     </div>
 </div>
@@ -48,110 +64,39 @@ description : site.description
             <h3 style="margin-right: 16px;">Termin nach telefonischer Vereinbarung</h3>
             <a href="tel: {{ site.tel }}" class="highlight-info Grid Grid--middle">
                 <div class="icon-phone icon20" style="margin-right: 10px;"></div>
-                <h3>{{ site.tel }}</h3>
+                <h3 class="text-hover in">{{ site.tel }}</h3>
             </a>
         </div>
     </div>
     <div class="dr-office-hours Grid-column Grid-column--center">
-        <div id="dr-eva" class="col-dr">
-            <div class="dr-photo" style="background-image: url('img/photo/dr-eva.jpg');">
-            </div>
-            <div class="dr-info">
-                <div class="bg-title"></div>
-                <div class="dr-info-title">
-                    <h3 class="dr-name">Eva Langelüddecke</h3>
-                    <h5 class="dr-spec">Fachärztin Innere Medizin 
-                                        <br>Hausärztliche Versorgung</h5>
+        {% for dr in site.data.dr-info %}
+            <div id="{{ dr.id }}" class="col-dr">
+                <div class="dr-photo" style="background-image: url('{{ dr.photo }}');">
                 </div>
-                <div class="bg-des"></div>
-                <div class="dr-info-des">
-                    <div class="Grid Grid--middle">
-                        <h5 class="weekday">Mo</h5>
-                        <h5 class="time">9:00-12:00</h5>
-                        <h5 class="time">15:00-18:00</h5>
+                <div class="dr-info">
+                    <div class="bg-title"></div>
+                    <div class="dr-info-title">
+                        <h3 class="dr-name">{{ dr.name }}</h3>
+                        {% assign x = dr.spec.size | minus: 1 %}
+                        {% for i in (0..x) %}
+                            <h5 class="dr-spec">{{ dr.spec[i] }} 
+                        {% endfor %}
                     </div>
-                    <div class="Grid Grid--middle">
-                        <h5 class="weekday">Di</h5>
-                        <h5 class="time">9:00-12:00</h5>
+                    <div class="bg-des"></div>
+                    <div class="dr-info-des">
+                        {% assign x = dr.office-hours.size | minus: 1 %}
+                        {% for i in (0..x) %}
+                            <div class="Grid Grid--middle">
+                                <h5 class="weekday">{{ dr.office-hours[i][0] }}</h5>
+                                <h5 class="time">{{ dr.office-hours[i][1] }}</h5>
+                                <h5 class="time">{{ dr.office-hours[i][2] }}</h5>
+                            </div>
+                        {% endfor %}
+                        <h5 style="margin-top: 20px;">und nach Vereinbarung</h5>
                     </div>
-                    <div class="Grid Grid--middle">
-                        <h5 class="weekday">Mi</h5>
-                        <h5 class="time">9:00-12:00</h5>
-                        <h5 class="time">15:00-19:00</h5>
-                    </div>
-                    <div class="Grid Grid--middle">
-                        <h5 class="weekday">Fr</h5>
-                        <h5 class="time">9:00-12:00</h5>
-                    </div>
-                    <h5 style="margin-top: 20px;">und nach Vereinbarung</h5>
                 </div>
             </div>
-        </div>
-        <div id="dr-johannes" class="col-dr">
-            <div class="dr-photo" style="background-image: url('img/photo/dr-johannes.jpg');">
-            </div>
-            <div class="dr-info">
-                <div class="bg-title"></div>
-                <div class="dr-info-title">
-                    <h3 class="dr-name">Johannes Bondes</h3>
-                    <h5 class="dr-spec">Facharzt Allgemeinmedizin</h5>
-                </div>
-                <div class="bg-des"></div>
-                <div class="dr-info-des">
-                    <div class="Grid Grid--middle">
-                        <h5 class="weekday">Mo</h5>
-                        <h5 class="time">8:00-12:30</h5>
-                    </div>
-                    <div class="Grid Grid--middle">
-                        <h5 class="weekday">Di</h5>
-                        <h5 class="time">8:00-12:30</h5>
-                    </div>
-                    <div class="Grid Grid--middle">
-                        <h5 class="weekday">Mi</h5>
-                        <h5 class="time">8:00-12:30</h5>
-                        <h5 class="time">15:00-18:00</h5>
-                    </div>
-                    <div class="Grid Grid--middle">
-                        <h5 class="weekday">Do</h5>
-                        <h5 class="time">8:00-12:30</h5>
-                    </div>
-                    <div class="Grid Grid--middle">
-                        <h5 class="weekday">Fr</h5>
-                        <h5 class="time">8:00-17:00</h5>
-                    </div>
-                    <h5 style="margin-top: 20px;">und nach Vereinbarung</h5>
-                </div>
-            </div>
-        </div>
-        <div id="dr-peter" class="col-dr">
-            <div class="dr-photo" style="background-image: url('img/photo/dr-peter.jpg');">
-            </div>
-            <div class="dr-info">
-                <div class="bg-title"></div>
-                <div class="dr-info-title">
-                    <h3 class="dr-name">Peter Bondes</h3>
-                    <h5 class="dr-spec">Facharzt Allgemeinmedizin
-                                        <br>Homöopathie</h5>
-                </div>
-                <div class="bg-des"></div>
-                <div class="dr-info-des">
-                    <div class="Grid Grid--middle">
-                        <h5 class="weekday">Mo</h5>
-                        <h5 class="time">8:00-12:30</h5>
-                        <h5 class="time">15:00-18:00</h5>
-                    </div>
-                    <div class="Grid Grid--middle">
-                        <h5 class="weekday">Do</h5>
-                        <h5 class="time">8:00-12:30</h5>
-                    </div>
-                    <div class="Grid Grid--middle">
-                        <h5 class="weekday">Fr</h5>
-                        <h5 class="time">8:00-12:30</h5>
-                    </div>
-                    <h5 style="margin-top: 20px;">und nach Vereinbarung</h5>
-                </div>
-            </div>
-        </div>
+        {% endfor %}
     </div>
 </div>
 
@@ -162,7 +107,7 @@ description : site.description
             <h2 class="section-title">Unsere Praxis</h2>
             <a class="section-des highlight-info Grid Grid--middle" href="{{ site.address_map }}" target="_blank">
                 <div class="icon-home icon20" style="margin-right: 10px;"></div>
-                <h3>Franziskanerpl. 6, 3.O.G, 83471 Berchtesgaden</h3>
+                <h3 class="text-hover in">Franziskanerpl. 6, 3.O.G, 83471 Berchtesgaden</h3>
             </a>
         </div>
     </div>
@@ -176,10 +121,13 @@ description : site.description
         <div class="bg-img"></div>
         <div class="main-info Grid-column Grid-column--center">
             <h2 class="section-title">Termin vereinbaren</h2>
-            <div class="section-des Grid Grid--middle">
+            <div class="section-des Grid-column Grid-column--center">
                 <a href="tel: {{ site.tel }}" class="highlight-info Grid Grid--middle">
                     <div class="icon-phone icon20" style="margin-right: 10px;"></div>
-                    <h3>{{ site.tel }}</h3>
+                    <h3 class="text-hover in">{{ site.tel }}</h3>
+                </a>
+                <a href="https://www.termin-patmed.de/p/gemeinschaftspraxis-bondes-langelueddecke" target="_blank">
+                    <div class="btn btn-hover"><h3>Termin online buchen</h3></div>
                 </a>
             </div>
         </div>
@@ -187,4 +135,50 @@ description : site.description
     <img src="/img/logo.png" width="100%" height="auto" />
 </div>
 
-<script type="text/javascript" src="{{ site.baseurl_root }}/js/show-on-scroll.js"></script>
+
+<script type="text/javascript">
+    $(window).on('load', function() {
+        $('#modal_opening-hours').modal('show');
+    });
+</script>
+
+<script type="text/javascript">
+    /* pass all holidays here */
+    var dayoff = [
+      {% for dayoff in site.data.holidays %}
+        [ '{{ dayoff.id }}',                 // 0
+          '{{ dayoff.name }}',               // 1    
+          '{{ dayoff.date }}',               // 2
+          '{{ dayoff.startdate }}',          // 3 
+          '{{ dayoff.enddate }}']            // 4
+        {% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ];
+    let baseUrl = document.location.origin; // same as "{{ site.baseurl_root }}";
+  
+    $( document ).ready(function() {
+      let startDate, endDate;
+      let start_ms, start, end_ms, end, now_ms, now;
+      let upcoming, ongoing;
+      
+      /* show the next upcoming dayoff */
+      for (i = 0; i < dayoff.length; i ++) {
+        endDate = dayoff[i][4];
+        
+        end_ms = new Date(endDate).getTime();
+        end = Math.floor(end_ms / (1000 * 60 * 60 * 24));     // Time calculations for days
+        now_ms = new Date().getTime();
+        console.log(Date());
+        now = Math.floor(now_ms / (1000 * 60 * 60 * 24));     // Time calculations for days
+  
+        ongoing = end - now;
+
+        if (ongoing >= 0) {
+          $('#' + dayoff[i][0] + ".dayoff").show(); // showing the next holiday
+          break; // exit the loop as soon as an ongoing holiday is found
+        } else {
+          $('#' + dayoff[i][0] + ".dayoff").hide(); // hiding the holiday which is expired
+        };
+      };
+    });  
+</script>

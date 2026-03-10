@@ -1,15 +1,31 @@
 #home-landing-page {
     .main-photo {
         @extend %img-cover;
-        height: 60vh;
+        height: 50vh;
         min-height: 250px;
         max-height: 100%;
-        background-image: url("../img/photo/group.jpg");
-        background-position: 47% 30%;
+        background-image: url("../img/photo/group2.jpg");
+        background-position: 35% 45%;
+    }
+    .cta-icon {
+        z-index: 999;
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        .icon-appointment {
+            width: 60px;
+            height: 60px;
+            border: 3px solid white;
+        }
+        .label {
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.2;
+        }
     }
     .main-info {
         padding: 60px 20px;
-        background-color: #E5E5EA;
+        background-color: $main-blue-10;
         @extend %Grid-column;
         @extend %Grid-column--center;
     }
@@ -29,23 +45,34 @@
         z-index: 999;
         h2 {
             margin-bottom: 40px;
-        }  
-        .weekday {
+        } 
+        .date, .weekday {
             width: 60px;
         }
-        .time {
+        .modal-weekday {
+            width: 40px;  
+        } 
+        .time, .modal-time {
             margin-right: 20px;
+            margin-bottom: 20px;
+        }
+        .modal-note {
             margin-bottom: 20px;
         }
         .note {
             color: red;
             font-weight: 500 !important;
             line-height: 1.5;
-        } 
+        }
+    }
+    @media (min-width: $screenS) {
+        .cta-icon {
+            display: none;
+        }
     }
     @media (min-width: $screenM) {
         .main-photo {
-            height: 50vh;
+            height: 60vh;
             min-height: 350px;
         }
         .main-info {
@@ -60,7 +87,7 @@
         @include flex-direction(row-reverse);
         .main-photo {
             height: 100%;
-            background-position: 45% 30%;
+            //background-position: 35% 45%;
         }
         .main-info {
             padding: 100px;
@@ -121,7 +148,7 @@
             right: 0;
             left: 0;
             height: 110px; //
-            background-color: $white-40;
+            background-color: $white-50;
             @include backdrop-filter(blur(5px));
             @include flex(1);
         }
@@ -218,7 +245,7 @@
             .bg-des {
                 top: 130px;
                 height: 240px;
-                background-color: #E5E5EA;
+                background-color: $main-blue-20;
             }
         }
     }
@@ -280,14 +307,20 @@
             width: 50%;
         }
         .bg-img {
-            min-width: 160px;
-            min-height: 160px;
-            left: -15%;
-            top: -120%;
+            max-width: 160px;
+            max-height: 160px;
+            left: -40px;
+            top: -40%;
         }
         .main-info {
             @include align-items(flex-start);
             padding-left: 5vw;
+        }
+        .section-des {
+            @include align-items(flex-start);
+            .btn {
+                margin-left: -10px;
+            }
         }
     }
 }
@@ -300,25 +333,25 @@
       color: white;
     }
   }
-  #privacy-content {
-    margin-bottom: 20vh;
-    hr { 
-      margin: 50px 0;
-      border: 1px solid transparent; 
+#privacy-content {
+margin-bottom: 20vh;
+hr { 
+    margin: 50px 0;
+    border: 1px solid transparent; 
+}
+h2 { margin-bottom: 40px; }
+li { margin-bottom: 10px; }
+h3, h4, p, li:last-child { margin-bottom: 20px; }
+a {
+    @extend %text-hover;
+    @extend %out; 
+}
+@media (min-width: $screenL) {
+    .sticky {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 100px;
+    align-self: flex-start; /* <-- this is the fix */
     }
-    h2 { margin-bottom: 40px; }
-    li { margin-bottom: 10px; }
-    h3, h4, p, li:last-child { margin-bottom: 20px; }
-    a {
-      @extend %text-hover;
-      @extend %out; 
-    }
-    @media (min-width: $screenL) {
-      .sticky {
-        position: -webkit-sticky;
-        position: sticky;
-        top: 100px;
-        align-self: flex-start; /* <-- this is the fix */
-      }
-    }
-  }
+}
+}

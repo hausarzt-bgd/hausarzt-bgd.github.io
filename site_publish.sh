@@ -1,38 +1,25 @@
 #!/bin/sh
 
 # Define variables
-CUSTOM_DOMAIN="www.hausarzt-bgd.de"  # Replace with your custom domain
-BRANCH="gh-pages"
+CUSTOM_DOMAIN="hausarzt-bgd.de"  # Replace with your custom domain
 BUILD_DIR="_site"
-REPO_URL="origin"  # Default remote repository
+BRANCH="gh-pages"
+REMOTE="origin"  # Default remote repository
 
 # Build the Jekyll site
 jekyll build
 
-# Ensure the CNAME file is present in the root of the build directory
+# Ensure the CNAME file is in the build directory
 echo $CUSTOM_DOMAIN > $BUILD_DIR/CNAME
 
-# Change to the build directory
-cd $BUILD_DIR
+# Add changes to the _site directory
+git add $BUILD_DIR
 
-# Initialize a new Git repository in the build directory
-git init
+# Commit the changes
+git commit -m "Site Update with custom domain"
 
-# Configure Git user (optional, if needed)
-git config user.name "Your Name"
-git config user.email "your.email@example.com"
-
-# Add files to the Git repository
-git add -A
-
-# Commit changes
-git commit -m "Deploying to GitHub Pages"
-
-# Force push to the specified branch on the remote repository
-git push -f $REPO_URL master:$BRANCH
-
-# Go back to the root directory
-cd ..
+# Force push the changes to the gh-pages branch
+git push -f $REMOTE `git subtree split --prefix $BUILD_DIR master`:$BRANCH
 
 # Serve the site locally for development/testing
 jekyll serve

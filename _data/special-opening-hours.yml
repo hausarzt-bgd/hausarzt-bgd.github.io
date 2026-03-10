@@ -1,0 +1,36 @@
+### Gesonderte Öffnungszeiten
+
+#- Template
+#  date : 
+#  day :
+#  note : 
+#  morning :
+#  evening :
+
+- 
+  note : "" 
+- 
+  date : "16.02."
+  day : "Mo"
+  morning : "09:00 – 11:00"
+  evening : "16:00 – 18:00"
+- 
+  date : "17.02."
+  day : "Di"
+  morning : "09:00 – 11:00"
+- 
+  date : "18.02."
+  day : "Mi"
+  morning : "09:00 – 11:00"
+  evening : "16:00 – 18:00"
+- 
+  date : "19.02."
+  day : "Do"
+  morning : "09:00 – 11:00"
+- 
+  date : "20.02."
+  day : "Fr"
+  morning : "09:00 – 11:00"
+  evening : "16:00 – 18:00"
+- 
+  note : "" 
